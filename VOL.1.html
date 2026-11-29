@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NC Observer · Atomic Science Hub v3</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#02060a;color:#c8d8e8;font-family:Consolas,monospace;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid rgba(124,224,168,.25);background:#06101c}
+.title{color:#7ce0a8;font-size:11px;letter-spacing:2px;font-weight:bold;white-space:nowrap}.title span{color:#ec4899}
+.tabs{display:flex;gap:4px;margin-left:6px;flex-wrap:wrap}
+.tab{cursor:pointer;border:1px solid transparent;background:#111927;color:#5a7288;padding:6px 12px;border-radius:99px;font-family:inherit}
+.tab:hover{color:#fff}.tab.active{color:#7ce0a8;border-color:#7ce0a8;box-shadow:0 0 14px rgba(124,224,168,.35)}
+.hub-btn{margin-left:auto;background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;padding:7px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:bold}
+.hub-btn.charm{background:linear-gradient(135deg,#ec4899,#8b5cf6)}
+main{flex:1;overflow:auto}.panel{display:none;padding:20px}.panel.active{display:block}
+.card{background:#0a1420;border:1px solid rgba(124,224,168,.25);border-radius:14px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.card h2{font-size:16px;color:#e8fff2;margin-bottom:6px}.card p{font-size:12px;line-height:1.6;color:#8fa8bd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.node{background:#091018;border:1px solid #1f3444;border-radius:10px;padding:14px;cursor:pointer}.node b{display:block;font-size:13px;margin-bottom:4px}.node small{font-size:10px;color:#5a7288}
+.node:hover{border-color:#7ce0a8;transform:scale(1.03)}.node.active{border-color:#ec4899;background:#1a0f1e}
+.node .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:6px}
+footer{height:26px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:9px;border-top:1px solid rgba(124,224,168,.15);background:#040a10}
+#toast{position:fixed;bottom:34px;right:16px;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;border-left:4px solid #22d3ee;opacity:0;transform:translateY(20px);transition:.3s;z-index:999;font-size:12px;max-width:340px}
+#toast.show{opacity:1;transform:translateY(0)}#toast.error{border-left-color:#ef4444}#toast.success{border-left-color:#22c55e}
+#lab-output,.logbox{background:#000;border:1px solid #1f3444;border-radius:10px;padding:12px;font-size:11px;overflow:auto;max-height:220px;white-space:pre-wrap;margin-top:10px}
+input[type=file]{display:none} input,select{background:#091018;color:#e8fff2;border:1px solid #1f3444;border-radius:8px;padding:8px;font-family:inherit}
+label{font-size:11px;color:#8fa8bd}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{background:#111927;color:#c8d8e8;border:1px solid #1f3444;padding:8px 12px;border-radius:99px;cursor:pointer;font-family:inherit}
+</style></head><body>
+<header><div class="title">◈ NC OBSERVER <span>· ROOT HUB v3 · f(f(x)) = f(x)</span></div>
+<div class="tabs">
+<button class="tab active" data-panel="ultra">ULTRA</button><button class="tab" data-panel="chess">CHESS</button><button class="tab" data-panel="brain">BRAIN</button><button class="tab" data-panel="tt">TT</button><button class="tab" data-panel="kon">81</button><button class="tab" data-panel="timeline">TIMELINE</button><button class="tab" data-panel="logbook">LOGBOOK</button><button class="tab" data-panel="settings">SETTINGS</button><button class="tab" data-panel="all">MODULE</button>
+</div>
+<button class="hub-btn" id="btn-export">⬇ EXPORT</button>
+<label class="hub-btn charm">🧪 IMPORT<input type="file" id="file-import" accept=".json"></label>
+</header>
+<main>
+<section id="ultra" class="panel active"><div class="card"><h2>◈ ULTRA VISUAL DETAILSICHT</h2><p>Lauf als Logik. Selbstabbildung. Fixpunkt-System.<br><span id="ultra-state">Status: STABIL</span></p></div><div class="grid" id="ultra-grid"></div><div id="lab-output">Noch kein Molekül geladen...</div></section>
+<section id="chess" class="panel"><div class="card"><h2>♟ CHESS GHOSTS 3×ROOT</h2><p>Root A · Root B · Root C — Klicke eine Figur, um sie zu aktivieren.</p></div><div class="grid" id="chess-grid"></div></section>
+<section id="brain" class="panel"><div class="card"><h2>🧠 eye.brain.open</h2><p>Eingang → Wahrnehmung → Muster → Entschluss → Ausgabe</p><p id="brain-flow">Bereit...</p></div><div class="grid" id="brain-grid"></div></section>
+<section id="tt" class="panel"><div class="card"><h2>🚀 TT TURBO</h2><p>CPU × RAM × GPU — Live Simulation</p><p id="tt-meter">THROUGHPUT: 0%</p></div><div class="grid" id="tt-grid"></div></section>
+<section id="kon" class="panel"><div class="card"><h2>◈ 81 KONSTELLATION</h2><p>9 × 9 Matrix · <span id="kon-count">0 / 81 aktiv</span> · Klick = Atom an/aus</p><div class="row"><button class="btn" id="kon-clear">Alle aus</button><button class="btn" id="kon-all">Alle an</button><button class="btn" id="kon-random">Zufall</button></div></div><div id="matrix" class="grid"></div></section>
+<section id="timeline" class="panel"><div class="card"><h2>🕒 TIMELINE</h2><p>Alle Aktionen chronologisch. Neueste oben.</p><div class="row"><button class="btn" id="timeline-clear">Timeline leeren</button></div><div class="logbox" id="timeline-list"></div></div></section>
+<section id="logbook" class="panel"><div class="card"><h2>📓 LOGBOOK</h2><p>System-Log + STATE als JSON (nur lesbar, sichere Ausgabe).</p><div class="row"><button class="btn" id="log-clear">Log leeren</button><button class="btn" id="log-copy">Log kopieren</button></div><div class="logbox" id="log-list"></div></div></section>
+<section id="settings" class="panel"><div class="card"><h2>⚙ SETTINGS</h2><p>Projekt-Einstellungen. Werden mit exportiert.</p>
+<div class="row"><label>Projektname <input id="set-name" value="NC Observer"></label><label>Auto-Save <select id="set-autosave"><option value="on">An</option><option value="off">Aus</option></select></label><label>Sound <select id="set-sound"><option value="off">Aus</option><option value="on">An</option></select></label></div>
+<div class="row"><button class="btn" id="set-save">Einstellungen speichern</button><button class="btn" id="set-reset">Alles zurücksetzen</button></div>
+<p id="set-info" style="margin-top:10px"></p></div></section>
+<section id="all" class="panel"><div class="card"><h2>◈ ALLE MODULE</h2><p>Atomic Science Core · Alle Atome in einem System</p></div><div class="grid" id="all-grid"></div></section>
+</main>
+<footer><span>⊤ FIXPUNKT</span><span>· <span id="env-label">BROWSER</span> ·</span><span id="footer-time">ROOT HUB</span></footer>
+<div id="toast"></div>
+<script>
+const ATOM={version:"3.0.0",storageKey:"nc_project_v3",fileName:"nc-observer.json"};
+let STATE={metadata:{version:"3.0.0",name:"NC Observer",created:Date.now(),modified:Date.now()},ultra:[],chess:null,brain:[],tt:0,kon:[],logs:[],events:[],settings:{autosave:true,sound:false}};
+const $=id=>document.getElementById(id);
+function toast(msg,type="info"){const t=$("toast");t.textContent=msg;t.className="show "+type;clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),3000);}
+function log(msg){const e={time:Date.now(),msg:String(msg)};STATE.logs.push(e);if(STATE.logs.length>500)STATE.logs=STATE.logs.slice(-500);persist();renderLogs();}
+function event(type,node){const e={type,node,time:Date.now()};STATE.events.push(e);if(STATE.events.length>500)STATE.events=STATE.events.slice(-500);persist();renderTimeline();}
+function persist(){STATE.metadata.modified=Date.now();try{localStorage.setItem(ATOM.storageKey,JSON.stringify({version:ATOM.version,timestamp:Date.now(),data:STATE}));}catch(e){console.warn("localStorage voll/blockiert",e);}}
+function renderAll(){renderLab();renderTimeline();renderLogs();}
+function renderLab(){$("lab-output").textContent=JSON.stringify({version:ATOM.version,timestamp:new Date().toISOString(),data:STATE},null,2);$("kon-count").textContent=`${STATE.kon.length} / 81 aktiv`;}
+function renderTimeline(){$("timeline-list").textContent=STATE.events.slice().reverse().map(e=>`${new Date(e.time).toLocaleTimeString("de-DE")} · ${e.type} · ${e.node}`).join("\n")||"Noch keine Events.";}
+function renderLogs(){$("log-list").textContent=STATE.logs.slice().reverse().map(e=>`${new Date(e.time).toLocaleTimeString("de-DE")} · ${e.msg}`).join("\n")||"Noch keine Logs.";}
+function makeNode(title,sub,onClick){const d=document.createElement("div");d.className="node";const b=document.createElement("b");const dot=document.createElement("span");dot.className="dot";b.appendChild(dot);b.appendChild(document.createTextNode(title));const s=document.createElement("small");s.textContent=sub;d.appendChild(b);d.appendChild(s);if(onClick)d.addEventListener("click",()=>{document.querySelectorAll(".node").forEach(n=>n.classList.remove("active"));d.classList.add("active");onClick(title);});return d;}
+["LOGIK","ROM","RAM","GPU","LIVE","EXPORT"].forEach(n=>{$("ultra-grid").appendChild(makeNode(n,"Atom · Fixpunkt",t=>{toast("⚛ "+t+" aktiviert","success");$("ultra-state").textContent="Status: "+t+" LÄUFT";event("ULTRA",t);log("ULTRA "+t+" aktiviert");if(t==="EXPORT")exportAtomic();renderAll();}));});
+[["♔ KÖNIG","Root A · Master"],["♕ DAME","Root B · Power"],["♖ TURM","Root C · Struktur"],["♗ LÄUFER","Diagonale"],["♘ SPRINGER","Sprung"],["♙ BAUER","Basis"]].forEach(([t,s])=>{$("chess-grid").appendChild(makeNode(t,s,()=>{STATE.chess=t;toast(t+" gesetzt","success");event("CHESS",t);log("CHESS "+t+" gesetzt");renderAll();}));});
+["EYE","INPUT","ANALYSE","MEMORY","OUTPUT"].forEach((n,i)=>{$("brain-grid").appendChild(makeNode(n,"Schritt "+(i+1)+" / 5",()=>{$("brain-flow").textContent="Aktuell: "+n+" → Signal läuft...";STATE.brain.push(n);event("BRAIN",n);log("BRAIN "+n);renderAll();}));});
+["THROUGHPUT","CACHE","TIMING","OPTIMIZER"].forEach(n=>{$("tt-grid").appendChild(makeNode(n,"Turbo Modul",()=>{STATE.tt=Math.floor(Math.random()*40)+60;$("tt-meter").textContent=`THROUGHPUT: ${STATE.tt}% · ${n} BOOST`;toast("🚀 Turbo: "+STATE.tt+"%","success");event("TT",n+" "+STATE.tt+"%");log("TT BOOST "+STATE.tt+"%");renderAll();}));});
+const matrix=$("matrix");for(let i=1;i<=81;i++){const div=document.createElement("div");div.className="node";const b=document.createElement("b");b.textContent="NODE "+i;const s=document.createElement("small");s.textContent="Atom "+i+" · 9×9";div.appendChild(b);div.appendChild(s);div.addEventListener("click",()=>{div.classList.toggle("active");if(div.classList.contains("active")){if(!STATE.kon.includes(i))STATE.kon.push(i);toast("⚛ NODE "+i+" aktiviert","success");event("81","NODE "+i+" AN");}else{STATE.kon=STATE.kon.filter(x=>x!==i);event("81","NODE "+i+" AUS");}log("81 NODE "+i);renderAll();});matrix.appendChild(div);}
+function syncMatrix(){document.querySelectorAll("#matrix .node").forEach((n,i)=>n.classList.toggle("active",STATE.kon.includes(i+1)));}
+$("kon-clear").onclick=()=>{STATE.kon=[];syncMatrix();event("81","ALLE AUS");renderAll();};
+$("kon-all").onclick=()=>{STATE.kon=Array.from({length:81},(_,i)=>i+1);syncMatrix();event("81","ALLE AN");renderAll();};
+$("kon-random").onclick=()=>{STATE.kon=Array.from({length:81},(_,i)=>i+1).filter(()=>Math.random()<.3);syncMatrix();event("81","ZUFALL");renderAll();};
+["ULTRA","CHESS","BRAIN","TT","81","TIMELINE","LOGBOOK","SETTINGS"].forEach(m=>{const id=m==="81"?"kon":m.toLowerCase();$("all-grid").appendChild(makeNode(m,"Modul öffnen",()=>{const btn=document.querySelector(`.tab[data-panel="${id}"]`);if(btn)showPanel(id,btn);}));});
+function showPanel(id,btn){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");btn.classList.add("active");}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel,b)));
+function validateMolecule(d){if(!d||typeof d!=="object"||Array.isArray(d))return{ok:false,error:"Kein Molekül-Objekt"};if(typeof d.version!=="string")return{ok:false,error:"Kein Versions-Isotop (string)"};if(!d.data||typeof d.data!=="object")return{ok:false,error:"Leerer Atomkern"};if(!Array.isArray(d.data.kon))return{ok:false,error:"kon muss ein Array sein"};if(!Array.isArray(d.data.brain))return{ok:false,error:"brain muss ein Array sein"};if(!Array.isArray(d.data.events))return{ok:false,error:"events fehlt (v3 erwartet events[])"};if(!Array.isArray(d.data.logs))return{ok:false,error:"logs fehlt (v3 erwartet logs[])"};if(d.data.kon.some(x=>!Number.isInteger(x)||x<1||x>81))return{ok:false,error:"kon enthält ungültige Node-Nummern (1-81)"};return{ok:true};}
+function applyState(parsed){STATE=parsed.data;if(!STATE.settings)STATE.settings={autosave:true,sound:false};if(!STATE.metadata)STATE.metadata={version:"3.0.0",name:"NC Observer",created:Date.now(),modified:Date.now()};$("set-name").value=STATE.metadata.name||"NC Observer";$("set-autosave").value=STATE.settings.autosave?"on":"off";$("set-sound").value=STATE.settings.sound?"on":"off";syncMatrix();persist();renderAll();}
+const isElectron=!!window.atomicAPI;
+$("env-label").textContent=isElectron?"ELECTRON":"BROWSER";
+async function exportAtomic(){const payload={version:ATOM.version,timestamp:Date.now(),data:STATE};persist();try{if(isElectron){const r=await window.atomicAPI.exportAtomic(payload);if(r&&r.canceled){toast("Export abgebrochen");return;}toast("⚛ Fusion erfolgreich! Export gesichert.","success");}else{const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=ATOM.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);toast("⚛ Fusion erfolgreich! Export gesichert.","success");}event("SYSTEM","EXPORT");log("Export gestartet");renderAll();}catch(e){toast("💥 Export fehlgeschlagen: "+e.message,"error");}}
+$("btn-export").onclick=exportAtomic;
+async function importFromObject(parsed){const check=validateMolecule(parsed);if(!check.ok)throw new Error(check.error);applyState(parsed);toast("🧪 Molekül erfolgreich implantiert!","success");log("Import erfolgreich (v"+parsed.version+")");}
+async function importAtomic(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=async()=>{try{const parsed=JSON.parse(reader.result);await importFromObject(parsed);}catch(err){toast("💥 Reaktion fehlgeschlagen: "+err.message,"error");}};reader.readAsText(file);e.target.value="";}
+if(isElectron){document.querySelector('label.hub-btn.charm').addEventListener("click",async(ev)=>{ev.preventDefault();try{const r=await window.atomicAPI.importAtomic();if(r&&!r.canceled)await importFromObject(r.data);}catch(err){toast("💥 Reaktion fehlgeschlagen: "+err.message,"error");}});}else{$("file-import").addEventListener("change",importAtomic);}
+$("set-save").onclick=()=>{STATE.metadata.name=$("set-name").value.trim()||"NC Observer";STATE.settings={autosave:$("set-autosave").value==="on",sound:$("set-sound").value==="on"};persist();renderAll();toast("⚙ Einstellungen gespeichert","success");log("Settings gespeichert");};
+$("set-reset").onclick=()=>{if(!confirm("Wirklich alles zurücksetzen?"))return;localStorage.removeItem(ATOM.storageKey);location.reload();};
+$("timeline-clear").onclick=()=>{STATE.events=[];persist();renderTimeline();toast("Timeline geleert");};
+$("log-clear").onclick=()=>{STATE.logs=[];persist();renderLogs();toast("Log geleert");};
+$("log-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("log-list").textContent);toast("Log kopiert","success");}catch{toast("Kopieren nicht möglich","error");}};
+(function init(){const raw=localStorage.getItem(ATOM.storageKey);if(raw){try{const s=JSON.parse(raw);const c=validateMolecule(s);if(c.ok)applyState(s);}catch{}}renderAll();log("NC Observer v3 gestartet ("+(isElectron?"Electron":"Browser")+")");$("set-info").textContent="Umgebung: "+(isElectron?"Electron IPC aktiv":"Browser Fallback (Blob Download)")+" · Schema v3 · Storage-Key: "+ATOM.storageKey;})();
+setInterval(()=>{$("footer-time").textContent="LIVE · "+new Date().toLocaleTimeString("de-DE");},1000);
+</script>
+<script src="sam.js"></script>
+</body></html>
