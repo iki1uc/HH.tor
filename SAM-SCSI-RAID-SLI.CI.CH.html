@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAM-SCSI-RAID-SLI.CI.CH — Verbund</title>
+<style>
+body{margin:0;background:#020a04;color:#d7ffe0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+header,footer{padding:10px 12px;border-bottom:1px solid #0a1e14}
+footer{border-top:1px solid #0a1e14;border-bottom:0}
+main{padding:12px;max-width:900px}
+h1{font-size:14px;margin:0 0 6px}
+p{line-height:1.5;margin:6px 0}
+.box{border:1px solid #0a1e14;padding:10px;margin:10px 0;background:#080e0a}
+button{background:#00ff94;color:#000;border:0;padding:8px 10px;font:inherit;cursor:pointer}
+button.plain{background:#080e0a;color:#d7ffe0;border:1px solid #0a1e14}
+.good{color:#00ff94}.bad{color:#ff3b30}
+table{border-collapse:collapse;width:100%;font-size:11px}
+td,th{border:1px solid #0a1e14;padding:4px;text-align:left}
+</style>
+</head>
+<body>
+<header>SAM-SCSI-RAID-SLI.CI.CH · VERBUND · SAM FÜHRT, CLOUD FOLGT · TAKT <span id="samTakt">0</span>/729</header>
+<main>
+<h1>SAM = führt. SCSI = verbindet. RAID = sichert. SLI = verbündet.</h1>
+<p>Kein CTRL hier. CTRL steuert nur darf / darf nicht. Hier wird gemacht: verbunden, gesichert, verbündet.</p>
+<p>Bezug 3^n, kein 0. 3 — 9 — 81 — 729. Frieden, halal, Wahrheit.</p>
+<div class="box"><h1>VERBUND — 4 GLIEDER</h1>
+<p>SAM: <b id="samState" class="good">FÜHRT</b> · SCSI: <b id="scsiState">VERBUNDEN</b> · RAID: <b id="raidState">GESICHERT</b> · SLI: <b id="sliState">VERBÜNDET</b></p>
+<p><button id="samF">SAM FÜHRT</button> <button id="scsiV">SCSI VERBINDET</button> <button id="raidS">RAID SICHERT</button> <button id="sliV">SLI VERBÜNDET</button></p>
+<p id="samLog">Bereit. Verbund steht. Kein Back-In.</p></div>
+<div class="box"><h1>3x3 ZU 9 — ALS VERBUND</h1><p>3x3 = 9 als EINS. SCSI = 3 Wege, RAID = 3 Spiegel, SLI = 3 Bilder. 3 x 3 = 9 Verbund.</p><div id="sam33" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:300px"></div><p id="sam33Text">Klick eine Zelle: sie zeigt ihren Verbund.</p></div>
+<div class="box"><h1>UNTERSCHIED ZU CTRL</h1><table><tr><th>DATEI</th><th>FUNKTION</th></tr><tr><td>CTRL-BIOS.CI.CH.html</td><td>Kontrolle — darf / darf nicht, GATE, ANKER</td></tr><tr><td>SAM-SCSI-RAID-SLI.CI.CH.html</td><td>Verbund — führt, verbindet, sichert, verbündet</td></tr><tr><td>sli.ch.gpu.html</td><td>Maschine — Bild / GPU</td></tr><tr><td>sli.note.md</td><td>Notiz — was SLI ist</td></tr><tr><td>Sli.html</td><td>Schild — Platzhalter, Zeiger</td></tr></table></div>
+<div class="box"><h1>§ REGEL</h1><p>Gate-Nutzung immer legal, immer Frieden. § Regeln dürfen nicht verletzt werden. Fremdkapital gefunden = wird gemeldet. Offline, lokal, nichts ins Internet.</p></div>
+</main>
+<footer>SAM-SCSI-RAID-SLI.CI.CH · 3-729 · KEIN 0 · 999 99 9 99 999 · Frieden · Halal · Wahrheit</footer>
+<script>(function(){var t=0,halt=false;var log=document.getElementById('samLog');
+document.getElementById('samF').onclick=function(){log.textContent='SAM FÜHRT. Cloud folgt. Sam führt, nicht umgekehrt.'};
+document.getElementById('scsiV').onclick=function(){log.textContent='SCSI VERBINDET. Bus steht. 3 Wege offen.'};
+document.getElementById('raidS').onclick=function(){log.textContent='RAID SICHERT. Spiegel steht. 3 Spiegel, 1 Wahrheit.'};
+document.getElementById('sliV').onclick=function(){log.textContent='SLI VERBÜNDET. Bilder verbündet. 3 Bilder, 1 Bild.'};
+var g=document.getElementById('sam33'), tx=document.getElementById('sam33Text');
+for(var i=0;i<9;i++){(function(n){var d=document.createElement('button');d.textContent=n+1;d.style.cssText='background:#080e0a;color:#d7ffe0;border:1px solid #0a1e14;padding:14px 0;cursor:pointer';d.onclick=function(){tx.textContent='ZELLE '+(n+1)+' — VERBUND: SAM führt, SCSI verbindet, RAID sichert, SLI verbündet. 3x3 = 9 ALS EINS.'};g.appendChild(d);})(i);}
+setInterval(function(){if(!halt){t=(t+1)%730;document.getElementById('samTakt').textContent=t;}},100);})();
+</script>
+</body>
+</html>
