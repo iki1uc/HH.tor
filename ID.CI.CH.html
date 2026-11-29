@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID — Breiten · Höhen · Gerade · Vector-Bahnen · Innerlicht</title>
+<style>
+:root{--bg:#050505;--surface:#0a0a0c;--surface2:#101013;--line:#232329;--line2:#34343c;--text:#f2efe8;--muted:#9b978e;--dim:#6b6862;--gold:#ffc24b;--cyan:#59f2ff;--magenta:#ff4fd8;--green:#7dff9a;--red:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+button{font-family:inherit;min-height:44px;cursor:pointer;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+input[type=range]{accent-color:var(--gold);width:100%}input[type=text],input[type=password]{background:#08080a;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:12px;width:100%;font-family:Consolas,monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}header{position:sticky;top:0;z-index:30;background:#050505f2;border-bottom:1px solid var(--line);padding:14px 0}
+h1{font-size:clamp(28px,5vw,52px);line-height:.92;margin:6px 0;text-transform:uppercase}h2{font-size:clamp(24px,4vw,36px);margin:6px 0;text-transform:uppercase}
+.eyebrow{font-family:Consolas,monospace;font-size:11px;letter-spacing:.24em;color:var(--gold)}.muted{color:var(--muted);font-size:13px;line-height:1.6}.small{font-size:12px}.gold{color:var(--gold)}.cyan{color:var(--cyan)}.magenta{color:var(--magenta)}.green{color:var(--green)}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g21{grid-template-columns:1.15fr .85fr}.g125{grid-template-columns:1.25fr .75fr}
+@media(max-width:900px){.g4,.g2,.g21,.g125{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:16px}.card2{background:var(--surface2);border-radius:16px;padding:14px}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.board{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:#08080a;color:#3c3c42;font-family:Consolas,monospace;font-size:11px;cursor:pointer}
+.cell.active{background:#17171a;color:var(--muted);border-color:var(--line2)}.cell.cubik{background:#0b1e22;color:#bff8ff;border-color:#59f2ff88}.cell.sel{background:#fff;color:#000;border-color:#fff}.cell.home{background:#2a2008;color:var(--gold);border-color:var(--gold)}
+label{display:block}label b{font-size:20px}.auth{border:1px solid var(--gold);background:#171204;border-radius:16px;padding:14px}
+.badge{border-radius:999px;padding:6px 12px;font-family:Consolas,monospace;font-size:11px;font-weight:700}.ok{background:var(--green);color:#000}.no{background:var(--red);color:#000}
+footer{margin:20px 0;border:1px solid var(--line);border-radius:24px;padding:16px;background:#080809}
+</style></head><body>
+<header><div class="wrap"><p class="eyebrow">ID · 81 SLOTS · 27 CUBIK · 3↺ MITTE</p>
+<h1>ID — Breiten · Höhen <span class="gold">Gerade</span> · Vector-Bahnen · Innerlicht</h1>
+<p class="muted">Ein messbares Feld. Nichts ist Deko: Jede Zahl lässt sich anklicken, verschieben und prüfen.</p>
+<div class="flex"><span class="badge" style="border:1px solid var(--line2)">● ID verIDet · 2 Zeugen &amp; README</span>
+<button data-mode="koop">KOOP</button><button data-mode="neutral">NEUTRAL</button><button data-mode="pook">POOK</button><button id="reset">RESET</button><button id="readmeBtn">README öffnen →</button></div>
+<p class="small muted" id="modeLine"></p>
+<div id="readme" hidden class="auth"><p class="eyebrow">README — KURZ</p><p><b>81 ◆ → △ → 27 ▣ → 3↺.</b> 81 Slots außen, 27 Cubik innen, 3 als Kreislauf in der Mitte. Breite und Höhe spannen das Feld. Eine Gerade ist gerade, wenn sie sich selbst bestätigt. Vector-Bahnen tragen das Außen nach innen. Innerlicht ist die Mitte, die bleibt.</p><p class="small">ANKER A01 · S01 · D4 · erabel-neutral · ID koop / neutral / pook · eu.HH. Bezug: co.d.ex / co.dec-2-hbt / co.d.e.q-3-anker. Kein echter Key — nur Platzhalter.</p></div>
+</div></header>
+<main class="wrap">
+<section class="auth"><p class="eyebrow">AUTH KEY · DAZU · NUR HIER · NUR JETZT</p><h2>Auth Key</h2>
+<p class="muted">Echter Key lokal, nicht in diesem Repo, nicht in Discord. Nutzung nur hier, nur jetzt, nur im Originalzustand. In dieser Datei steht <b>kein echter Key</b> — nur ein Platzhalter-Feld. Der Key wird <b>nicht gespeichert</b>, nicht in den Verlauf geschrieben, beim Schließen / Neuladen ist er weg.</p>
+<label>Auth Key (Platzhalter, wird nicht gespeichert)<input id="authKey" type="password" placeholder="••••••••••••••••" autocomplete="off"></label>
+<div class="flex" style="margin-top:10px"><button id="authUse">KEY PRÜFEN (LOKAL)</button><button id="authClear">KEY LÖSCHEN</button><span id="authStatus" class="small muted">Kein Key eingegeben.</span></div>
+<p class="small muted">Prüfung lokal: nur Länge / Form, kein Netz, kein Senden, kein Speichern. Ein leerer oder zu kurzer Platzhalter = kein Zugang. Ein eingegebener Platzhalter = nur für diese Sitzung freigeschaltet, ohne dass er irgendwo landet.</p></section>
+
+<section class="grid g4" style="margin-top:16px">
+<div class="card"><p class="eyebrow" style="color:var(--dim)">AUßEN</p><p style="font-size:32px;margin:4px 0"><b>81 <span class="gold">◆</span></b></p><p class="muted">Slots · 9 × 9 · alles, was sichtbar ist</p></div>
+<div class="card"><p class="eyebrow" style="color:var(--dim)">INNEN</p><p style="font-size:32px;margin:4px 0"><b>27 <span class="cyan">▣</span></b></p><p class="muted">Cubik · Reihen 4–6 · Spalten 4–6</p></div>
+<div class="card"><p class="eyebrow" style="color:var(--dim)">MITTE</p><p style="font-size:32px;margin:4px 0"><b>3 <span class="magenta">↺</span></b></p><p class="muted">Kreislauf · Mitte 41 · kehrt zurück</p></div>
+<div class="card" style="border-color:var(--gold);background:#171204"><p class="eyebrow">AKTUELLER MODUS</p><p id="modeBig" style="font-size:32px;margin:4px 0;text-transform:uppercase"><b>NEUTRAL</b></p><p class="small" id="modeFlow"></p></div></section>
+
+<div class="grid g21" style="margin-top:16px">
+<section class="card"><p class="eyebrow">01 — FELD</p><h2>Breiten · Höhen</h2>
+<div class="grid g2"><label>BREITE <b class="gold" id="wVal">9</b><input id="w" type="range" min="1" max="9" value="9"></label>
+<label>HÖHE <b class="cyan" id="hVal">9</b><input id="h" type="range" min="1" max="9" value="9"></label></div>
+<div class="board" id="board" style="margin-top:12px"></div><p class="small muted" style="text-align:center">Klick einen Slot · Gold = Mitte 41 · Cyan = Cubik innen · Grau = aktives Feld · Dunkel = außerhalb</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="card2"><p class="small">SLOT</p><p><b id="slotVal">#41</b></p><p class="small muted" id="slotPos"></p></div><div class="card2"><p class="small">MESSWERTE</p><p class="small">qi <b class="gold" id="qiVal"></b> · iqq <b class="cyan" id="iqqVal"></b></p><p class="small muted" id="distVal"></p></div><div class="card2"><p class="small">ZONE</p><p><b id="zoneVal"></b></p><p class="small muted" id="zoneDesc"></p></div></div></section>
+
+<section class="card"><p class="eyebrow" style="color:var(--cyan)">02 — PRÜFUNG</p><h2>Gerade</h2>
+<p class="muted">Eine Gerade ist gerade, wenn <b style="color:var(--text)">f(f(x)) = f(x)</b>. Klick eine Linie, um ihren Weg zu lesen.</p>
+<div id="lines" style="display:grid;gap:8px;margin-top:10px"></div><div class="card2" id="lineDetail" style="margin-top:10px"></div>
+<div class="card2" style="margin-top:10px"><div class="between"><span class="small">LIVE-TEST · f(x) = min(x, 40)</span><span class="badge ok" id="passBadge">PASS ✓</span></div>
+<label style="margin-top:10px">x <b id="xVal">63</b><input id="x" type="range" min="0" max="100" value="63"></label>
+<div class="grid" style="grid-template-columns:repeat(3,1fr);text-align:center;margin-top:8px"><div><p class="small">f(x)</p><b id="fx"></b></div><div><p class="small">f(f(x))</p><b id="ffx"></b></div><div><p class="small">GLEICH?</p><b id="eq"></b></div></div>
+<p class="small muted">Bei f(x) = min(x, 40) bleibt der Wert nach dem zweiten Durchlauf stehen. Darum gilt: <b style="color:var(--text)">f(f(x)) = f(x)</b> — die Gerade bestätigt sich selbst.</p></div></section></div>
+
+<div class="grid g125" style="margin-top:16px">
+<section class="card"><p class="eyebrow" style="color:var(--magenta)">03 — BEWEGUNG</p><h2>Vector-Bahnen</h2><p class="muted">9 Bahnen · außen 81 → Mitte 41 · Aktive Bahn: <b id="bahnVal">Bahn 5</b></p>
+<div class="flex" id="modeBtns2"></div>
+<svg id="svg" viewBox="0 0 600 600" style="width:100%;height:auto;background:#070708;border:1px solid var(--line);border-radius:16px;margin-top:10px" role="img" aria-label="Neun Vector-Bahnen von außen zur Mitte 41"></svg>
+<p class="muted" id="modeDesc"></p>
+<div class="grid g2"><label>BAHN-GESCHWINDIGKEIT <b id="speedVal">54</b><input id="speed" type="range" min="0" max="100" value="54"></label><label>BAHN-KRÜMMUNG <b id="curveVal">58</b><input id="curve" type="range" min="0" max="100" value="58"></label></div></section>
+<section class="card"><p class="eyebrow">04 — MITTE</p><h2>Innerlicht</h2><p class="muted">Mitte des Grids · Zelle 41. Je näher ein Slot an 41, desto heller sein Wert.</p>
+<div style="text-align:center;margin:16px 0"><div id="light" style="width:180px;height:180px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center"><div><p style="font-size:48px;margin:0"><b>41</b></p><p class="small">INNERLICHT</p></div></div><p class="small muted">27▣ · 3↺</p></div>
+<div class="grid g2" style="text-align:center"><div class="card2"><p class="small">INNERLICHT</p><b class="gold" id="lightVal">72%</b></div><div class="card2"><p class="small">SCHEIN</p><b id="scheinVal"></b></div></div>
+<p class="card2 small" style="text-align:center;margin-top:10px">Schein = 41 / f(f(x)) = f(x) · <span id="scheinPass">PASS</span> · Slot <span id="scheinSlot">41</span>: qi <span id="scheinQi"></span></p>
+<label style="margin-top:10px">HELLIGKEIT <b class="gold" id="brightVal">72</b><input id="bright" type="range" min="0" max="100" value="72"></label>
+<button id="lightBtn" style="width:100%;margin-top:10px;border-radius:999px;background:var(--gold);color:#000;font-weight:700">INNERLICHT AN ●</button>
+<p class="small muted" style="text-align:center" id="lightText">Mitte + alle 27 Cubik-Zellen leuchten schwach mit. Außen bleibt dunkel.</p></section></div>
+
+<section class="card" style="margin-top:16px"><div class="between"><div><p class="eyebrow" style="color:var(--green)">05 — HALT</p><h2>Anker-Zeile</h2></div><span class="badge ok" id="stabilBadge">STABIL ●</span></div>
+<p class="small muted">A01 · S01 · D4 · erabel-neutral · STABIL · READY 100% · Bindungen AXI · 6d · 360 · 100 · 213 REAL · API</p>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><label class="card2"><b>main (3)</b><span class="small muted">Kern · 3↺ hält</span><input type="checkbox" id="aMain" checked></label><label class="card2"><b>board (9)</b><span class="small muted">Feld · 9 Reihen</span><input type="checkbox" id="aBoard" checked></label><label class="card2"><b>mainboard (81)</b><span class="small muted">Ganzes Feld · 81 Slots</span><input type="checkbox" id="aMainboard" checked></label></div>
+<p class="muted" id="anchorText"></p></section>
+<footer><p class="eyebrow">BEZUG</p><p class="small muted">key / codex.md · V.U.L.K.A.N · rom.drive vol.1 · <b style="color:var(--text)">co.d.ex (Boot)</b> · <b style="color:var(--text)">co.dec-2-hbt (HBT)</b> · <b style="color:var(--text)">co.d.e.q-3-anker (ANKER)</b> · eu.HH</p><p class="muted">Wir bleiben — EU-Bürger — Friede — Offenes Meer.</p><p class="small muted">Echter Key lokal, nicht in diesem Repo, nicht in Discord. Nutzung nur hier, nur jetzt, nur im Originalzustand. In dieser App steht nur ein Platzhalter — kein echter Key.</p><p class="small muted">ID · 81 ◆ → △ → 27 ▣ → 3↺ · TIEFES MYSTERLICHT</p></footer>
+</main>
+<script>
+var MODES={koop:{label:"koop",color:"#ffc24b",flow:"OUT → IN",showId:"OUT → IN · Außen wird innen lesbar",desc:"Die Bahnen laufen von 81 außen zur Mitte 41. Außen gibt den Takt, innen nimmt ihn auf."},neutral:{label:"neutral",color:"#59f2ff",flow:"Mitte hält",showId:"Mitte hält · 41 bleibt Bezug",desc:"Die Bahnen laufen zur Mitte und halten dort. Kein Drängen, kein Abreißen — die Mitte bleibt Bezug."},pook:{label:"pook",color:"#ff4fd8",flow:"IN → CROSS",showId:"IN → CROSS · Innen kreuzt nach außen",desc:"Die Bahnen starten innen, kreuzen die Mitte und tragen das Innerlicht wieder nach außen."}};
+var LINES={A:{title:"Gerade A",path:"81 → 9 → 3",rule:"Außen verdichtet sich: 81 Slots werden 9 Reihen, 9 Reihen werden 3 Achsen.",detail:"A liest das Ganze von außen nach innen. Erst die Fläche, dann die Ordnung, dann der Kern."},B:{title:"Gerade B",path:"9 → 27 → 3",rule:"Die Breite trägt den Cubik: 9 außen halten 27 innen, 27 innen halten 3.",detail:"B prüft, ob die Mitte trägt. Wenn 27 innen leuchten, ist die Gerade nicht nur gezeichnet, sondern gehalten."},C:{title:"Gerade C",path:"81 → 27 → 3↺",rule:"Der Weg kehrt zurück: 81 außen, 27 innen, 3 kehren als Kreislauf ↺ wieder.",detail:"C schließt den Kreis. Nichts geht verloren — es kommt als Wiederholung zurück und bleibt prüfbar."}};
+var S={w:9,h:9,slot:41,mode:"neutral",line:"C",x:63,speed:54,curve:58,bright:72,light:true,main:true,board:true,mainboard:true,bahn:5,tick:0};
+var $=function(id){return document.getElementById(id)};
+function quad(t,p,c,e){var a=(1-t)*(1-t),b=2*(1-t)*t;return [a*p[0]+b*c[0]+t*t*e[0],a*p[1]+b*c[1]+t*t*e[1]]}
+function render(){
+var me=MODES[S.mode], row=Math.ceil(S.slot/9), col=(S.slot-1)%9+1, inCubik=row>=4&&row<=6&&col>=4&&col<=6;
+var dist=Math.sqrt(Math.pow(col-5,2)+Math.pow(row-5,2)); var qi=Math.max(2,Math.round(100-dist*13)); var iqq=S.slot*S.slot%89+11;
+var fx=Math.min(S.x,40), ffx=Math.min(fx,40), pass=fx===ffx; var pe=S.light?S.bright:0;
+$("modeLine").innerHTML="showID: <b style='color:"+me.color+"'>"+me.flow+"</b> · "+me.showId+" · ANKER A01 · S01 · D4 · erabel-neutral";
+$("modeBig").textContent=S.mode; $("modeBig").style.color=me.color; $("modeFlow").textContent=me.flow; $("modeDesc").innerHTML="<b style='color:var(--text)'>"+me.showId+".</b> "+me.desc;
+$("wVal").textContent=S.w; $("hVal").textContent=S.h; $("slotVal").textContent="#"+S.slot; $("slotPos").textContent="pos "+S.slot+" · Reihe "+row+" · Spalte "+col;
+$("qiVal").textContent=qi; $("iqqVal").textContent=iqq; $("distVal").textContent="Abstand zur Mitte: "+dist.toFixed(2);
+$("zoneVal").textContent=inCubik?"Cubik · innen 27":"Außen · 81"; $("zoneDesc").textContent=inCubik?"Reihe 4–6 · Spalte 4–6":"Außerhalb des Cubik-Kerns";
+var board=$("board"); board.innerHTML=""; var pi=Math.floor((9-S.h)/2), ni=Math.floor((9-S.w)/2);
+for(var i=1;i<=81;i++){ (function(i){var r=Math.floor((i-1)/9),c=(i-1)%9; var active=r>=pi&&r<pi+S.h&&c>=ni&&c<ni+S.w; var cubik=r>=3&&r<=5&&c>=3&&c<=5; var b=document.createElement("button"); b.className="cell"+(active?" active":"")+(cubik?" cubik":"")+(S.slot===i?" sel":"")+(i===41?" home":""); b.textContent=i; b.onclick=function(){S.slot=i;render()}; board.appendChild(b); })(i); }
+$("lines").innerHTML=Object.keys(LINES).map(function(k){var L=LINES[k]; return '<button data-line="'+k+'" style="text-align:left;border-radius:16px;padding:12px;'+(S.line===k?'border-color:var(--cyan);background:#0b1e22':'')+'"><b>'+L.title+'</b> · <span class="cyan">'+L.path+'</span><br><span class="small muted">'+(S.line===k?'● AKTIV':'○ WÄHLEN')+'</span></button>'}).join("");
+document.querySelectorAll("[data-line]").forEach(function(b){b.onclick=function(){S.line=b.dataset.line;render()}});
+var L=LINES[S.line]; $("lineDetail").innerHTML="<p class='cyan small'>"+L.title+" · "+L.path+"</p><p>"+L.rule+"</p><p class='small muted'>"+L.detail+"</p>";
+$("xVal").textContent=S.x; $("fx").textContent=fx; $("ffx").textContent=ffx; $("eq").textContent=pass?"JA":"NEIN"; var pb=$("passBadge"); pb.textContent=pass?"PASS ✓":"FAIL ✗"; pb.className="badge "+(pass?"ok":"no");
+$("bahnVal").textContent="Bahn "+S.bahn; $("speedVal").textContent=S.speed; $("curveVal").textContent=S.curve;
+$("lightVal").textContent=pe+"%"; $("scheinVal").textContent=Math.round(pe*41/100)+" / 41"; $("scheinPass").textContent=pass?"PASS":"FAIL"; $("scheinSlot").textContent=S.slot; $("scheinQi").textContent=qi;
+$("brightVal").textContent=S.bright; var light=$("light"); light.style.background="radial-gradient(circle, rgba(255,255,255,"+(0.15+pe/130)+") 0%, rgba(255,194,75,"+(pe/180)+") 38%, rgba(255,194,75,"+(pe/500)+") 62%, transparent 72%)"; light.style.boxShadow=S.light?"0 0 "+(20+pe)+"px rgba(255,205,90,"+(pe/160)+")":"none";
+$("lightBtn").textContent=S.light?"INNERLICHT AN ●":"INNERLICHT AUS ○"; $("lightBtn").style.background=S.light?"var(--gold)":"transparent"; $("lightBtn").style.color=S.light?"#000":"var(--gold)"; $("lightText").textContent=S.light?"Mitte + alle 27 Cubik-Zellen leuchten schwach mit. Außen bleibt dunkel.":"Licht aus. Die Mitte wartet — sie ist nicht weg, nur leise.";
+var stab=S.main&&S.board&&S.mainboard; var sb=$("stabilBadge"); sb.textContent=stab?"STABIL ●":"DRIFT ○"; sb.className="badge "+(stab?"ok":"no");
+$("anchorText").textContent=(stab?"Alle drei Anker gesetzt: main · board · mainboard. Das Feld ist stabil.":"Ein Anker fehlt. Das Feld driftet — setz alle drei Haken, um wieder STABIL zu werden.")+" · Aktuell: "+(S.w*S.h)+" Slots · Modus "+S.mode+" · Licht "+pe+"%";
+var svg=$("svg"); var paths=""; for(var k=0;k<9;k++){var ang=((k-4)*21-90)*Math.PI/180; var sx=300+Math.cos(ang)*258, sy=300+Math.sin(ang)*258; var cx=(sx+300)/2, cy=(sy+300)/2; var dx=-Math.sin(ang), dy=Math.cos(ang); var off=(S.curve-50)/50*112*(k%2===0?1:-1); var kx=cx+dx*off, ky=cy+dy*off; var t=(S.tick*(0.006+S.speed/5200)+k*0.11)%1; var tt=S.mode==="pook"?1-t:t; var pt=quad(tt,[sx,sy],[kx,ky],[300,300]); var act=S.bahn===k+1; paths+='<g data-bahn="'+(k+1)+'" style="cursor:pointer"><path d="M '+sx+' '+sy+' Q '+kx+' '+ky+' 300 300" fill="none" stroke="'+me.color+'" stroke-width="'+(act?3.2:1.6)+'" stroke-linecap="round" opacity="'+(act?1:0.6)+'"/><circle cx="'+sx+'" cy="'+sy+'" r="'+(act?7:5)+'" fill="#050505" stroke="'+me.color+'" stroke-width="2"/><text x="'+sx+'" y="'+(sy+4)+'" text-anchor="middle" font-size="9" fill="#fff" font-family="monospace">'+(k+1)+'</text><circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="'+(act?7:5)+'" fill="'+me.color+'"/></g>';}
+svg.innerHTML='<circle cx="300" cy="300" r="258" fill="none" stroke="#232329" stroke-dasharray="3 8"/><circle cx="300" cy="300" r="128" fill="none" stroke="#232329"/><circle cx="300" cy="300" r="68" fill="none" stroke="#34343c"/>'+paths+'<circle cx="300" cy="300" r="'+(18+(S.light?pe/12:0))+'" fill="'+me.color+'" opacity="'+(S.light?0.22:0.08)+'"/><circle cx="300" cy="300" r="10" fill="#fff" stroke="'+me.color+'" stroke-width="3"/><text x="300" y="304" text-anchor="middle" font-size="9" font-weight="bold" fill="#050505">41</text>';
+svg.querySelectorAll("[data-bahn]").forEach(function(g){g.onclick=function(){S.bahn=Number(g.dataset.bahn);render()}});
+}
+function bind(id,key){$(id).oninput=function(){S[key]=Number(this.value);render()}}
+bind("w","w"); bind("h","h"); bind("x","x"); bind("speed","speed"); bind("curve","curve"); bind("bright","bright");
+document.querySelectorAll("[data-mode]").forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;render()}});
+$("modeBtns2").innerHTML=Object.keys(MODES).map(function(k){return '<button data-mode2="'+k+'">'+k+' · '+MODES[k].flow+'</button>'}).join(""); document.querySelectorAll("[data-mode2]").forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode2;render()}});
+$("reset").onclick=function(){S={w:9,h:9,slot:41,mode:"neutral",line:"C",x:63,speed:54,curve:58,bright:72,light:true,main:true,board:true,mainboard:true,bahn:5,tick:0}; $("w").value=9;$("h").value=9;$("x").value=63;$("speed").value=54;$("curve").value=58;$("bright").value=72;$("aMain").checked=true;$("aBoard").checked=true;$("aMainboard").checked=true; render()};
+$("readmeBtn").onclick=function(){var r=$("readme"); var open=r.hidden; r.hidden=!open; $("readmeBtn").textContent=open?"README schließen":"README öffnen →"};
+$("lightBtn").onclick=function(){S.light=!S.light;render()};
+$("aMain").onchange=function(){S.main=this.checked;render()}; $("aBoard").onchange=function(){S.board=this.checked;render()}; $("aMainboard").onchange=function(){S.mainboard=this.checked;render()};
+$("authUse").onclick=function(){var v=$("authKey").value||""; $("authStatus").textContent=v.length===0?"Kein Key eingegeben.":v.length<8?"Platzhalter zu kurz — kein Zugang.": "Platzhalter erkannt (Länge "+v.length+") — nur diese Sitzung, nicht gespeichert, nicht gesendet."};
+$("authClear").onclick=function(){$("authKey").value=""; $("authStatus").textContent="Key gelöscht — Feld leer, nichts gespeichert."};
+setInterval(function(){S.tick++; render()},50); render();
+</script></body></html>
