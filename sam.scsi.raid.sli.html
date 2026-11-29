@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTRL-BIOS.CI.CH — Kontrolle</title>
+<style>
+body{margin:0;background:#020a04;color:#d7ffe0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+header,footer{padding:10px 12px;border-bottom:1px solid #0a1e14}
+footer{border-top:1px solid #0a1e14;border-bottom:0}
+main{padding:12px;max-width:900px}
+h1{font-size:14px;margin:0 0 6px}
+p{line-height:1.5;margin:6px 0}
+.box{border:1px solid #0a1e14;padding:10px;margin:10px 0;background:#080e0a}
+label{display:block;margin:10px 0 4px}
+input[type=range]{width:100%}
+.good{color:#00ff94}.bad{color:#ff3b30}
+table{border-collapse:collapse;width:100%;font-size:11px}
+td,th{border:1px solid #0a1e14;padding:4px;text-align:left}
+button{background:#00ff94;color:#000;border:0;padding:8px 10px;font:inherit;cursor:pointer}
+button.plain{background:#080e0a;color:#d7ffe0;border:1px solid #0a1e14}
+.zone{cursor:pointer}
+.zone.on{background:#0a1e14}
+</style>
+</head>
+<body>
+<header>CTRL-BIOS.CI.CH · KONTROLLE · GATE 1 2 3 / A B C · TAKT <span id="ctrlTakt">0</span>/729</header>
+<main>
+<h1>CTRL = Kontrolle. BIOS = Anfang. Kein Boot — Vector-Start.</h1>
+<p>CTRL-BIOS steuert, was darf und was nicht darf. Code offen, System geschlossen. Frieden, halal, Wahrheit. Alles andere ist Lüge.</p>
+<p>Bezug 3^n, kein 0. 3 — 9 — 81 — 729. Gate 1 2 3 oder A B C. Kosten: Zeit, Takt, Energie, Aufwand. Gewinn: bessere Koordinaten, mehr Harmonie.</p>
+
+<div class="box">
+<h1>CTRL — 3 GATE</h1>
+<p>GATE: <b id="ctrlGate">1</b> · STATUS: <b id="ctrlStatus" class="good">STABIL</b> · READY: <b>100%</b></p>
+<p><button id="ctrlGate1">GATE 1 / A</button> <button id="ctrlGate2">GATE 2 / B</button> <button id="ctrlGate3">GATE 3 / C</button></p>
+<p><button id="ctrlStabil" class="plain">STATE = STABIL</button> <button id="ctrlHalt" class="plain">HALT = ZIEL</button></p>
+<p id="ctrlLog">Bereit. Kein Back-In. System hat kein Recht auf Back-In. 3x.</p>
+</div>
+
+<div class="box">
+<h1>PC PQ PX — UMWELT — HARMONISIERBAR</h1>
+<p>pc pq px = UMWELT. pc = 16 Pfeile Wind Wasser Wege Strömung Luft. pq = 12 Knoten Böden Pflanzen Tiere Mikroben. px = Person Haus Licht.</p>
+<p>pc 16 + pq 12 + px 8 = 36 = 4×9.</p>
+<label>PC WIND WASSER 16 PFEILE: <b id="umweltPcValue">62</b>%</label>
+<input id="umweltPc" type="range" min="0" max="100" value="62">
+<label>PQ BÖDEN PFLANZEN 12 KNOTEN: <b id="umweltPqValue">58</b>%</label>
+<input id="umweltPq" type="range" min="0" max="100" value="58">
+<label>PX PERSON HAUS LICHT 9. ZONE: <b id="umweltPxValue">44</b>%</label>
+<input id="umweltPx" type="range" min="0" max="100" value="44">
+<p>HARMONIE: <b id="umweltHarmonie">55</b>% · LBA: <b id="umweltLba">0</b> · MENSCH: <b id="umweltMensch" class="bad">SCHLECHT</b></p>
+<p><button id="umweltGut">HARMONISIEREN → ALLE GUT</button> <button id="umweltSchlecht" class="plain">ENT-HARMONISIEREN</button></p>
+</div>
+
+<div class="box"><h1>INDEX 9 ZONEN</h1><table id="umweltZonen"></table><p id="umweltZoneText"></p></div>
+<div class="box"><h1>6 FRAGEN × 6 EPOCHEN</h1><table id="umweltMatrix"></table></div>
+<div class="box"><h1>KEIN 0 PRINZIP</h1><p>Umwelt fängt bei 3 an, nicht bei 0. 3-729 eingrenzbar. q702 = 27 + 81 + Abschluss. Wenn 27 und 81 gut, dann Orbit gut. Wenn es denen gut geht, geht es auch dem Menschen gut.</p></div>
+
+<div class="box"><h1>3x3 ZU 9 — ALS</h1><p>3 x 3 = 9. Nicht 9 nebeneinander. 9 als EINS. 3 Reihen x 3 Spalten = 1 Feld = 1 Zelle = 1 Figur.</p><div id="ctrl33" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:300px"></div><p id="ctrl33Text">Klick eine Zelle: 3x3 zeigt 9, 9 zeigt 1.</p><p>3³ = 27. 9³ = 729. 3x3 ist der Anfang, 9 ist das Sein.</p></div>
+<div class="box"><h1>ANKER</h1><p>ANKER A01, S01, D4, erabel. Stabilisiert IQ, QI, EVO, UPD, UPG, BIOS, CALC. STATE = STABIL. READY = 100%.</p><p>§ Regeln: Gate-Nutzung immer legal, immer Frieden. Jeder eingeladen, mit Gate zu toben — § Regeln dürfen nicht verletzt werden. Fremdkapital gefunden = wird gemeldet.</p></div>
+</main>
+<footer>CTRL-BIOS.CI.CH · 3-729 · KEIN 0 · TAKT 729 · 999 99 9 99 999 · Frieden · Halal · Wahrheit</footer>
+<script>
+(function(){
+  var takt=0, gate=1, halt=false;
+  var taktEl=document.getElementById('ctrlTakt');
+  var gateEl=document.getElementById('ctrlGate');
+  var logEl=document.getElementById('ctrlLog');
+  function setGate(n){ gate=n; gateEl.textContent=n; logEl.textContent='GATE '+n+' gesetzt. Vector-Start, kein Boot. Kein Back-In.'; }
+  document.getElementById('ctrlGate1').onclick=function(){setGate(1)};
+  document.getElementById('ctrlGate2').onclick=function(){setGate(2)};
+  document.getElementById('ctrlGate3').onclick=function(){setGate(3)};
+  document.getElementById('ctrlStabil').onclick=function(){logEl.textContent='STATE = STABIL. READY = 100%. ANKER hält.'};
+  document.getElementById('ctrlHalt').onclick=function(){halt=!halt; logEl.textContent=halt?'HALT = ZIEL. Drehung gestoppt.':'WEITER. Drehung läuft.'};
+  var pc=document.getElementById('umweltPc'), pq=document.getElementById('umweltPq'), px=document.getElementById('umweltPx');
+  var pcV=document.getElementById('umweltPcValue'), pqV=document.getElementById('umweltPqValue'), pxV=document.getElementById('umweltPxValue');
+  var harm=document.getElementById('umweltHarmonie'), mensch=document.getElementById('umweltMensch'), lba=document.getElementById('umweltLba');
+  function upd(){
+    pcV.textContent=pc.value; pqV.textContent=pq.value; pxV.textContent=px.value;
+    var h=Math.round((+pc.value + +pq.value + +px.value)/3);
+    harm.textContent=h;
+    lba.textContent = h>=60 ? 1 : 0;
+    mensch.textContent = h>=60 ? 'GUT' : 'SCHLECHT';
+    mensch.className = h>=60 ? 'good' : 'bad';
+  }
+  pc.oninput=upd; pq.oninput=upd; px.oninput=upd;
+  document.getElementById('umweltGut').onclick=function(){pc.value=81; pq.value=81; px.value=81; upd(); logEl.textContent='HARMONISIERT. Alle gut. PC PQ PX = 81.'};
+  document.getElementById('umweltSchlecht').onclick=function(){pc.value=9; pq.value=9; px.value=9; upd(); logEl.textContent='ENT-HARMONISIERT. Harmonie abgegeben. Nicht gewollt.'};
+  var zonen=[['1','Wind'],['2','Wasser'],['3','Wege'],['4','Strömung'],['5','Luft'],['6','Böden'],['7','Pflanzen'],['8','Tiere'],['9','Person Haus Licht']];
+  var zt=document.getElementById('umweltZonen');
+  zt.innerHTML='<tr><th>ZONE</th><th>SEIN</th></tr>'+zonen.map(function(z){return '<tr class="zone" data-z="'+z[0]+'"><td>'+z[0]+'</td><td>'+z[1]+'</td></tr>'}).join('');
+  var ztText=document.getElementById('umweltZoneText');
+  ztText.textContent='Zone 9 = px = Person Haus Licht. Klick eine Zone, sie wird Brille.';
+  zt.querySelectorAll('.zone').forEach(function(r){ r.onclick=function(){ zt.querySelectorAll('.zone').forEach(function(x){x.classList.remove('on')}); r.classList.add('on'); ztText.textContent='ZONE '+r.dataset.z+' AKTIV. Brille gewechselt, Menge gleich.'; }; });
+  var fragen=['Wer?','Wo?','Wann?','Wie?','Warum?','Wohin?'];
+  var epochen=['1','2','3','4','5','6'];
+  var mt=document.getElementById('umweltMatrix');
+  mt.innerHTML='<tr><th></th>'+epochen.map(function(e){return '<th>EPOCHE '+e+'</th>'}).join('')+'</tr>'+fragen.map(function(f){return '<tr><td><b>'+f+'</b></td>'+epochen.map(function(){return '<td>3</td>'}).join('')+'</tr>'}).join('');
+  var c33=document.getElementById('ctrl33'); var c33t=document.getElementById('ctrl33Text');
+  for(var i=0;i<9;i++){ (function(n){ var d=document.createElement('button'); d.textContent=(n+1); d.style.cssText='background:#080e0a;color:#d7ffe0;border:1px solid #0a1e14;padding:14px 0;cursor:pointer'; d.onclick=function(){ c33t.textContent='3x3 ZELLE '+(n+1)+' GEWÄHLT. 3x3 = 9 ALS EINS. Zelle '+(n+1)+' = Feld = Figur.'; }; c33.appendChild(d); })(i); }
+  upd();
+  setInterval(function(){ if(!halt){ takt=(takt+1)%730; taktEl.textContent=takt; } }, 100);
+})();
+</script>
+</body>
+</html>
