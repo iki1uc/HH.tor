@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US.CI.CH — A.T.O.M.us.e.r · RESPO_ARG_SCAN</title>
+<style>
+:root{--bg:#0a0d10;--surface:#12171c;--surface2:#171d23;--line:#2a343e;--text:#eef3f6;--muted:#a8b5c0;--primary:#4ec3ff;--accent:#ffd166;--danger:#ff4d5e;--ok:#57e389}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:72rem;margin:0 auto;padding:1rem}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:.95;margin:.25rem 0}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:1rem;padding:1rem;margin-top:1rem}
+.grid{display:grid;gap:.75rem;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:.5rem 1rem;font-weight:700}
+button.primary{background:var(--primary);color:#000;border-color:var(--primary)}
+button:disabled{opacity:.5}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.25rem .75rem;font-size:.75rem;font-weight:700}
+.dot{width:.5rem;height:.5rem;border-radius:999px;display:inline-block}
+.mod{border:1px solid var(--line);background:var(--surface2);border-radius:.75rem;padding:.75rem;text-align:left;width:100%}
+.mod.on{border-color:var(--primary);background:#4ec3ff1a}
+.check{display:flex;gap:.75rem;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:.75rem;padding:.75rem}
+.check.on{border-color:var(--ok)}
+.box{width:1.5rem;height:1.5rem;border:1px solid var(--line);border-radius:.375rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check.on .box{background:var(--ok);color:#000;border-color:var(--ok)}
+.log{max-height:300px;overflow:auto}
+.log div{border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.875rem;display:flex;gap:.75rem}
+.danger{border:2px solid var(--danger);background:#1a0f12}
+small,.muted{color:var(--muted)}
+.flex{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.two{display:grid;gap:1rem} @media(min-width:1024px){.two{grid-template-columns:1.05fr 1.55fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="mono" style="font-size:11px;letter-spacing:.22em;color:var(--primary)">A.T.O.M.us.e.r · index · US.CI.CH</p>
+<h1>RESPO_ARG_SCAN</h1>
+<p class="muted" style="max-width:42rem">Public Argument-Scan-Ebene. Nur das, was öffentlich ist — klar, neutral und nachvollziehbar.</p>
+<div class="flex" style="margin-top:1rem">
+<div style="display:flex;flex-wrap:wrap;gap:.5rem">
+<span class="pill"><span class="dot" style="background:var(--ok)"></span>PUBLIC</span>
+<span class="pill"><span class="dot" style="background:var(--primary)"></span>NEUTRAL</span>
+<span class="pill"><span class="dot" style="background:var(--accent)"></span>STABIL</span>
+<span class="pill" id="scanPill">SCAN: BEREIT</span>
+</div>
+<div style="display:flex;gap:.5rem">
+<button class="primary" id="scanBtn">SCAN START</button>
+<button id="resetBtn">RESET</button>
+<button id="bezugBtn">BEZUG →</button>
+</div>
+</div>
+</div></header>
+
+<main class="wrap">
+<section class="card">
+<div class="flex"><h2 style="font-size:.875rem">REPO · A.T.O.M.us.e.r — Public</h2><span class="mono muted" style="font-size:.75rem">index.html · vol.1</span></div>
+<p class="mono muted" style="word-break:break-word;font-size:.75rem;line-height:1.5">CPU · CSS · FUSION · GPU · HEAD · HOME · HTML · JS · OUT · POS · RAM · RAW · RAW6D · ROM · TECH · body · script · 6d3.r6d · Box.html · Geo.html · RAW6D_FRAME.md · RAW6D_HEADER.md · RAW6D_LINK.md · RAW6D_META.md · README.md · V_RAW6D.codec · live.8k</p>
+</section>
+
+<section>
+<div class="flex" style="margin-top:2rem"><div><p class="mono" style="font-size:.75rem;letter-spacing:.2em;color:var(--primary)">01 — ZERLEGUNG</p><h2 style="font-size:1.75rem;margin:.25rem 0">A.T.O.M.us.e.r</h2></div><p class="muted" style="max-width:24rem;font-size:.875rem">Jede Kachel zeigt nur eine öffentliche Beschreibung. Kein interner Mechanismus.</p></div>
+<div class="grid" style="margin-top:1rem" id="atomGrid"></div>
+</section>
+
+<section class="two" style="margin-top:2.5rem">
+<div class="card">
+<div class="flex"><h2>RESPO_ARG_SCAN Panel</h2><span class="pill" id="panelPill">BEREIT</span></div>
+<p class="muted" style="font-size:.875rem">Die Public-Struktur als lesbare Liste. Kein echter Scan von Systemdaten — nur die öffentliche Darstellung.</p>
+<dl class="mono" id="panelList" style="font-size:.875rem"></dl>
+<button class="primary" id="scanBtn2" style="width:100%;border-radius:.75rem;padding:.75rem">SCAN START — 3 SEKUNDEN DARSTELLUNG</button>
+<p class="muted" style="text-align:center;font-size:.75rem">Nach 3 Sekunden kehrt scan.active wieder auf <span class="mono">false</span> zurück.</p>
+</div>
+<div class="card">
+<div class="flex"><div><p class="mono" style="font-size:.75rem;letter-spacing:.2em;color:var(--primary)">02 — MODULE</p><h2>Öffentliche Scan-Items</h2></div><p class="muted" style="font-size:.875rem">Nur Namen + öffentliche Funktion.</p></div>
+<div class="grid" id="modGrid" style="margin-top:1rem"></div>
+<div style="background:var(--surface2);border-radius:.75rem;padding:1rem;margin-top:1rem">
+<p class="mono" style="font-size:.75rem;color:var(--accent)">AUSGEWÄHLTES MODUL</p>
+<div id="modDetail" style="margin-top:.75rem"></div>
+</div>
+</div>
+</section>
+
+<section style="margin-top:2.5rem">
+<div class="flex"><div><p class="mono" style="font-size:.75rem;letter-spacing:.2em;color:var(--primary)">03 — PRÜFUNG</p><h2 style="font-size:1.75rem;margin:.25rem 0">Argumenteria + 7SINN</h2></div><div style="text-align:right"><p class="mono" id="checkCount"></p><p class="muted" style="font-size:.75rem">Tippe einen Punkt an, um ihn zu setzen.</p></div></div>
+<div id="passBox" style="display:none;border:1px solid var(--ok);background:#57e3891a;border-radius:1rem;padding:1rem;margin-top:1rem"><b>PUBLIC CHECK PASS</b><p class="muted" style="margin:0">Alle Punkte der öffentlichen Checkliste sind gesetzt.</p></div>
+<div class="two" id="checkCols" style="margin-top:1rem"></div>
+</section>
+
+<section class="card danger">
+<h2>Funktions-Garantie</h2>
+<p>RESPO_ARG_SCAN kann keinen neuen oder kürzeren Namen erhalten. Kein alternativer Name erfüllt alle Achsen. <strong>Name bleibt.</strong> Das ist die Garantie.</p>
+<p class="muted" style="font-size:.875rem">Der bestehende Name trägt den gesamten Sachverhalt: Argumenteria-Klarheit, Lage-Bezug, Positions-Bezug, Motor-Bezug, Engine-Bezug, Modul-Bezug, 12ALL- und MOVE-Kompatibilität.</p>
+</section>
+
+<section class="two" style="margin-top:2.5rem">
+<div class="card"><div class="flex"><h2>Log</h2><span class="mono muted" style="font-size:.75rem">max. 20 Zeilen · nichts wird gelöscht</span></div><div class="log" id="logBox"><p class="muted" style="background:var(--surface2);padding:1rem;border-radius:.75rem">Noch kein Eintrag. Starte einen Scan, wähle ein Modul oder setze einen Check.</p></div></div>
+<div class="card"><h3>Status</h3><p class="muted" id="statusText" style="font-size:.875rem;line-height:1.6">Bereit. Checklisten und Log laufen lokal in dieser Ansicht.</p><div style="background:var(--surface2);border-radius:.75rem;padding:.75rem;font-size:.875rem;margin-top:1rem"><p id="statusScan">Scan: BEREIT</p><p id="statusChecks"></p><p>Modul: <strong id="statusMod"></strong></p></div></div>
+</section>
+
+<footer class="card" id="bezug">
+<p class="mono" style="font-size:.75rem;letter-spacing:.22em;color:var(--primary)">BEZUG</p>
+<p class="mono" style="word-break:break-word">key / codex.md · V.U.L.K.A.N · rom.drive vol.1 · co.d.ex · co.dec-2-hbt · co.d.e.q-3-anker · eu.HH</p>
+<p style="font-weight:700">wir bleiben — EU-Bürger — Friede — Offenes Meer.</p>
+<p class="muted" style="font-size:.875rem">Echter Key lokal, nicht in diesem Repo, nicht in Discord. Nutzung nur hier, nur jetzt, nur im Originalzustand.</p>
+<p class="muted" style="font-size:.75rem;border-top:1px solid var(--line);padding-top:1rem">A.T.O.M.us.e.r · RESPO_ARG_SCAN · Public Argument-Scan-Ebene · Keine echten Keys, nur Platzhalter. · US.CI.CH</p>
+</footer>
+</main>
+
+<script>
+const ATOM=[["A","ANKER","Der feste Bezugspunkt. Alles, was hier gezeigt wird, lässt sich an diesem Anker ablesen."],["T","Tiefe","Die geordnete Ebene unter der Oberfläche — nur als öffentliche Darstellung, ohne Tiefe in Systemdetails."],["O","Orbit","Der umlaufende Bezug: Module und Argumente bleiben in einer nachvollziehbaren Ordnung."],["M","Mitte","Der ruhige Mittelpunkt der Darstellung. Von hier aus bleibt die Public-Ebene lesbar."],["us","wir / Nutzung","Die gemeinsame Nutzung: Diese Seite ist für alle da, die den öffentlichen Bezug lesen."],["e","Energie / Erde","Die tragende Grundlage: klar, geerdet und ohne Übertreibung dargestellt."],["r","ROOT / RÄR / Render","Der Ursprung der Darstellung und die sichtbare Ausgabe — nur das, was öffentlich ist."]];
+const MODS=[["CPU","Modul","Argument-Erfassung","Erfassung · Scan-Bezug"],["GPU","Modul","Darstellung","Darstellung · Sichtbarkeit"],["RAM","Modul","Cache zur Verhandlung","Zwischenlage · Verhandlung"],["ROM","Modul","BOOT.load","Startbezug · BOOT"],["RAW6D","Modul","3d.raw, 6d1d.r6d, 6d3.r6d","RAW6D-Container · Frame"],["TECH","Modul","9hoch9.engine","TECH-Bezug · Engine-Ebene"],["FUSION","Modul","fus.raw","FUSION-Bezug"],["HOME","Modul","Öffentlicher Ausgangspunkt","HOME-Bezug"],["HEAD","Modul","Öffentlicher Kopf / Ordnung","HEAD-Bezug"],["POS","Modul","Positions-Bezug","POS-Bezug · Lage"],["OUT","Modul","live.8k, LIVE.r6d","OUT-Bezug · Ausgabe"],["JS","Modul","frames6d.js, run8.js, shape6d.js","JS-Bezug · Ablauf"],["CSS","Modul","Öffentliche Gestaltungsebene","CSS-Bezug"],["HTML","Modul","Öffentliche Seitenebene","HTML-Bezug"],["body","Modul","Öffentlicher Körper der Seite","body-Bezug"],["script","Modul","Öffentliche Ablaufebene","script-Bezug"]];
+const CHECKS_A=[["klarheit","Klarheit","Eindeutige Scan-Ebene, ohne doppelte Deutung."],["struktur-arg","Struktur","Geordnete Darstellung von Argument-Bezügen."],["neutralitaet-arg","Neutralität","Keine internen Mechanismen oder Systemdetails."],["nachvollziehbarkeit-arg","Nachvollziehbarkeit","Klarer Zweck und klare Funktion."],["integritaet-arg","Integrität","Konsistente Außendarstellung."]];
+const CHECKS_B=[["verstaendlichkeit","Verständlichkeit","Argument-Scans klar und nachvollziehbar zeigen."],["orientierung","Orientierung","Als öffentliche Scan-Ebene dienen."],["nutzen","Nutzen","Die Zuordnung öffentlicher Scan-Items erleichtern."],["struktur-sinn","Struktur","Scan-Elemente und Lage-Bezüge ordnen."],["neutralitaet-sinn","Neutralität","Frei von Systeminternas bleiben."],["integritaet-sinn","Integrität","Die Logik der Public-Ebene wahren."],["nachvollziehbarkeit-sinn","Nachvollziehbarkeit","Klare, stabile Darstellung."]];
+const ALL=[...CHECKS_A,...CHECKS_B];
+let checks={},selected=MODS[0],scanning=false,busy=false,log=[];
+const $=s=>document.querySelector(s);
+function time(){return new Date().toLocaleTimeString("de-DE")}
+function addLog(text){log=[...log,{at:time(),text}].slice(-20);renderLog()}
+function renderLog(){const b=$("#logBox"); if(!log.length){b.innerHTML="<p class='muted' style='background:var(--surface2);padding:1rem;border-radius:.75rem'>Noch kein Eintrag.</p>";return} b.innerHTML=log.map(x=>"<div><span class='mono muted'>"+x.at+"</span><span>"+x.text+"</span></div>").join("")}
+function renderAtom(){$("#atomGrid").innerHTML=ATOM.map(a=>"<article class='card' style='margin:0'><div style='display:flex;gap:.75rem;align-items:center'><span class='mono' style='width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--surface2);border-radius:.75rem;color:var(--primary);font-weight:900'>"+a[0]+"</span><h3 style='font-size:.875rem;margin:0'>"+a[1]+"</h3></div><p class='muted' style='font-size:.875rem;line-height:1.5'>"+a[2]+"</p></article>").join("")+"<article class='card' style='margin:0;border-style:dashed;background:var(--surface2)'><p class='mono' style='font-size:.75rem;color:var(--accent)'>PUBLIC-REGEL</p><p class='muted' style='font-size:.875rem;line-height:1.5'>Was nicht öffentlich ist, wird hier nicht gezeigt. Die Darstellung bleibt bei dem, was gelesen werden darf.</p></article>"}
+function renderMods(){$("#modGrid").innerHTML=MODS.map(m=>"<button class='mod "+(selected[0]===m[0]?"on":"")+"' data-mod='"+m[0]+"'><b>"+m[0]+"</b><span class='muted' style='display:block;font-size:.75rem'>"+m[2]+"</span></button>").join(""); document.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>{selected=MODS.find(m=>m[0]===b.dataset.mod); addLog("Modul-Klick — "+selected[0]); renderAll()}); $("#modDetail").innerHTML="<p>Name: <b>"+selected[0]+"</b></p><p>Typ: <b>"+selected[1]+"</b></p><p>Public-Status: <b style='color:var(--ok)'>PUBLIC · NEUTRAL</b></p><p>Bezug: <b>"+selected[3]+"</b></p><p class='muted'>Öffentliche Funktion: "+selected[2]+". Kein Code, kein Inhalt — nur der öffentliche Bezug.</p>"; $("#statusMod").textContent=selected[0]}
+function renderChecks(){const n=ALL.filter(c=>checks[c[0]]).length; $("#checkCount").textContent=n+" / "+ALL.length+" gesetzt"; $("#statusChecks").textContent="Checks: "+n+" / "+ALL.length; $("#passBox").style.display=n===ALL.length?"block":"none"; const col=(title,items)=>"<div class='card'><h3>"+title+" <span class='mono muted' style='font-weight:400;font-size:.75rem'>("+items.filter(c=>checks[c[0]]).length+"/"+items.length+")</span></h3>"+items.map(c=>"<button class='check "+(checks[c[0]]?"on":"")+"' data-check='"+c[0]+"'><span class='box'>"+(checks[c[0]]?"✓":"")+"</span><span><b style='display:block;font-size:.875rem'>"+c[1]+"</b><span class='muted' style='font-size:.875rem'>"+c[2]+"</span></span></button>").join("")+"</div>"; $("#checkCols").innerHTML=col("Argumenteria",CHECKS_A)+col("7SINN",CHECKS_B); document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{const id=b.dataset.check; checks={...checks,[id]:!checks[id]}; addLog("CHECK — "+id+": "+(checks[id]?"gesetzt":"entfernt")); renderAll()})}
+function renderPanel(){const rows=[["id","RESPO_ARG_SCAN1"],["layer","arg-scan"],["public","true"],["scan.value","null"],["scan.active",scanning?"true":"false"],["item.name","Public-Arg-Scan-Item"],["item.version","1.0"],["item.active","false"]]; $("#panelList").innerHTML=rows.map(r=>"<div style='display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding:.5rem 0'><dt class='muted'>"+r[0]+"</dt><dd style='font-weight:700;word-break:break-all'>"+r[1]+"</dd></div>").join(""); $("#scanPill").textContent=scanning?"SCAN LÄUFT":"SCAN: BEREIT"; $("#panelPill").textContent=scanning?"SCAN LÄUFT":"BEREIT"; $("#statusScan").textContent="Scan: "+(scanning?"LÄUFT":"BEREIT")}
+function renderAll(){renderAtom();renderMods();renderChecks();renderPanel();renderLog()}
+async function scan(){if(scanning||busy)return; busy=true; scanning=true; renderAll(); addLog("SCAN START"); $("#statusText").textContent="SCAN LÄUFT — nur die öffentliche Darstellung."; setTimeout(()=>{scanning=false; busy=false; addLog("SCAN ABGESCHLOSSEN — Darstellung wieder auf STABIL"); $("#statusText").textContent="Scan-Darstellung abgeschlossen."; renderAll()},3000)}
+async function reset(){if(busy)return; busy=true; checks={}; scanning=false; selected=MODS[0]; addLog("RESET"); $("#statusText").textContent="Zurückgesetzt. Nichts wurde gelöscht."; busy=false; renderAll()}
+$("#scanBtn").onclick=scan; $("#scanBtn2").onclick=scan; $("#resetBtn").onclick=reset; $("#bezugBtn").onclick=()=>document.getElementById("bezug").scrollIntoView({behavior:"smooth"});
+renderAll();
+</script>
+</body>
+</html>
