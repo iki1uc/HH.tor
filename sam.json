@@ -1,0 +1,42 @@
+{
+  "name": "nc-observer",
+  "version": "3.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check.js",
+    "build:win": "electron-builder --win nsis",
+    "build:win-portable": "electron-builder --win portable",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.nc.observer",
+    "productName": "NC Observer",
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "sam.js",
+      "const.js",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
