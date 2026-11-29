@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NC.ZO.OM.CI.CH — SAM COMMAND NC — ZOOM 1→3→9→81</title>
+<style>
+/* NC.ZO.OM.CI.CH — clean, no Meta, no React, no Tailwind, no external code */
+/* function-name-name-function : zoom-zoom , sam-sam , nc-nc */
+:root{--bg:#070f16;--panel:#0b1622;--line:rgba(74,222,128,.25);--line-soft:rgba(74,222,128,.15);--ink:#c8d8e8;--ink-strong:#e8eefc;--dim:#9aa3b2;--green:#4ade80;--orange:#f59e0b;--pink:#f472b6;--blue:#7dd3fc}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:Consolas,"Courier New",monospace;margin:0;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 12px 24px;width:100%}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.45rem,5vw,2.25rem);line-height:1.05;font-weight:800;letter-spacing:1px;color:var(--ink-strong);margin:0;overflow-wrap:break-word}
+h1 span{color:var(--green)}
+.sub{margin-top:4px;font-size:11px;letter-spacing:2px;color:var(--orange);font-weight:700}
+.note{font-size:11px;line-height:1.6;color:var(--dim);text-align:right}
+.panel{margin-top:12px;border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+.bar-title{color:var(--green);font-size:14px;font-weight:700;letter-spacing:2px;margin-right:auto}
+.zbtn{background:#111827;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:7px 16px;cursor:pointer;font-weight:700;letter-spacing:1px}
+.zbtn:hover{background:#1a2a3d}
+.zbtn:active{transform:translateY(1px)}
+.zbtn.on{background:var(--green);color:#070f16}
+canvas{display:block;width:100%;height:420px}
+.foot{padding:10px 16px;text-align:center;font-size:12px;color:var(--orange);border-top:1px solid var(--line-soft)}
+.explain{margin-top:12px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}
+.explain h2{color:var(--green);font-weight:800;letter-spacing:1px;font-size:14px;margin:0}
+.explain p{font-size:14px;line-height:1.625;margin:10px 0 0}
+.explain strong{color:var(--ink-strong)}
+.explain .dim{color:var(--dim)}
+.explain .rule{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--dim)}
+.center{margin-top:16px;text-align:center;font-size:11px;color:var(--dim);letter-spacing:1px}
+@media(min-width:640px){.wrap{padding:0 20px 24px}canvas{height:520px}.sub{font-size:12px}.foot{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg width="58" height="58" viewBox="0 0 64 64" role="img" aria-label="NC-Logo: drei Ringe und NC in der Mitte" style="flex-shrink:0"><circle cx="32" cy="32" r="30" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="32" cy="32" r="24" fill="none" stroke="#7dd3fc" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#f472b6" stroke-width="2"/><circle cx="32" cy="32" r="12.5" fill="#4ade80"/><text x="32" y="36.5" text-anchor="middle" font-size="11" font-weight="800" fill="#070f16" font-family="Consolas,monospace">NC</text><circle cx="32" cy="2.5" r="2.4" fill="#f472b6"/><circle cx="58" cy="46" r="2.4" fill="#4ade80"/><circle cx="6" cy="46" r="2.4" fill="#7dd3fc"/></svg>
+<div style="min-width:0;flex:1"><h1>SAM <span>COMMAND</span> NC</h1><p class="sub">SAM LEITET — NC FOLGT — OFFLINE</p></div>
+<div class="note"><div>LOKAL · EINE DATEI</div><div>KEIN EXTERNER CODE</div></div>
+</header>
+
+<section class="panel" aria-label="ZOOM 1→3→9→81">
+<div class="bar"><span class="bar-title">ZOOM · 1→3→9→81</span>
+<button type="button" class="zbtn on" data-zoom="1">1</button>
+<button type="button" class="zbtn" data-zoom="3">3</button>
+<button type="button" class="zbtn" data-zoom="9">9</button>
+<button type="button" class="zbtn" data-zoom="81">81</button>
+<button type="button" class="zbtn" id="autoBtn">AUTO</button>
+<button type="button" class="zbtn on" id="zoomendBtn">ZOOMEND</button>
+</div>
+<div style="padding:8px 8px 0"><canvas id="zoomCanvas" aria-label="ZOOM-Dreieck, Level 1"></canvas></div>
+<div class="foot" id="zoomLabel">1 · KERN</div>
+</section>
+
+<section class="explain" aria-label="Erklärung">
+<h2>WAS DAS NÜTZLICH MACHT</h2>
+<p><strong>1 = KERN</strong> <span class="dim">—</span> sehen: das Ganze auf einmal, ohne dich in Details zu verlieren.</p>
+<p><strong>3 = SICHTEN</strong> <span class="dim">—</span> trennen: sauber aufteilen, was zusammengehört und was nicht.</p>
+<p><strong>9 = BEZIEHUNGEN</strong> <span class="dim">—</span> verbinden: sehen, wie die Teile zueinander stehen.</p>
+<p><strong>81 = RASTER</strong> <span class="dim">—</span> zerlegen: jedes kleine Feld prüfen, bevor du entscheidest.</p>
+<p class="rule">Erst weit, dann eng, dann genau. SAM sagt, wie weit gezoomt wird — NC läuft die Punkte ab.</p>
+</section>
+<p class="center">OFFLINE · LOKAL · NICHTS INS INTERNET</p>
+</div>
+
+<script>
+/* NC.ZO.OM.CI.CH — plain JS, no framework. zoom-zoom = draw-draw, sam-sam = sam says, nc-nc = nc runs */
+(function(){
+var level=1, zoomend=true, auto=false;
+var canvas=document.getElementById('zoomCanvas');
+var ctx=canvas.getContext('2d');
+var label=document.getElementById('zoomLabel');
+var autoBtn=document.getElementById('autoBtn');
+var zoomendBtn=document.getElementById('zoomendBtn');
+var points=[{x:50,y:12,label:"1"},{x:18,y:35,label:"3"},{x:82,y:35,label:"9"},{x:50,y:84,label:"81"}];
+var order=[1,3,9,81,9,3];
+var orderIndex=0, walk=0, autoTimer=0, lastTime=0;
+var names={1:"1 · KERN",3:"3 · SICHTEN",9:"9 · BEZIEHUNGEN",81:"81 · RASTER"};
+var GREEN="#4ade80", ORANGE="#f59e0b", INK="#e6edf7", DARK="#111827";
+
+function setLevel(v){
+  level=v; orderIndex=order.indexOf(v); if(orderIndex<0) orderIndex=0;
+  label.textContent=names[v]||String(v);
+  canvas.setAttribute('aria-label','ZOOM-Dreieck, Level '+v);
+  document.querySelectorAll('[data-zoom]').forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-zoom'))===v); });
+}
+function resize(){
+  var dpr=window.devicePixelRatio||1;
+  var w=canvas.clientWidth, h=canvas.clientHeight;
+  canvas.width=Math.max(1,Math.floor(w*dpr)); canvas.height=Math.max(1,Math.floor(h*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function X(v,scale,ox){ return ox+v*scale; }
+function Y(v,scale,oy){ return oy+v*scale; }
+function dot(x,y,r,fill,stroke,lw,scale,ox,oy){
+  ctx.beginPath(); ctx.arc(X(x,scale,ox),Y(y,scale,oy),Math.max(0.2,r*scale),0,Math.PI*2);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke();}
+}
+function line(a,b,w,color,scale,ox,oy){
+  ctx.beginPath(); ctx.moveTo(X(a.x,scale,ox),Y(a.y,scale,oy)); ctx.lineTo(X(b.x,scale,ox),Y(b.y,scale,oy));
+  ctx.lineWidth=w; ctx.strokeStyle=color; ctx.stroke();
+}
+function draw(time){
+  resize();
+  var w=canvas.clientWidth, h=canvas.clientHeight;
+  var scale=Math.min(w/100,h/100), ox=(w-100*scale)/2, oy=(h-100*scale)/2;
+  ctx.fillStyle="#070f16"; ctx.fillRect(0,0,w,h);
+  line(points[0],points[1],3,GREEN,scale,ox,oy);
+  line(points[0],points[2],3,GREEN,scale,ox,oy);
+  line(points[1],points[3],3,GREEN,scale,ox,oy);
+  line(points[2],points[3],3,GREEN,scale,ox,oy);
+  line(points[1],points[2],1,"rgba(74,222,128,.4)",scale,ox,oy);
+  points.forEach(function(p){
+    dot(p.x,p.y,5,DARK,GREEN,2,scale,ox,oy);
+    ctx.fillStyle=INK; ctx.textAlign="center"; ctx.font=(2.6*scale)+"px Consolas";
+    ctx.fillText(p.label,X(p.x,scale,ox),Y(p.y,scale,oy)+1);
+  });
+  // level picture — kern-sichten-beziehungen-raster
+  if(level===1){
+    dot(50,50,12,"rgba(74,222,128,.1)",GREEN,3,scale,ox,oy);
+    ctx.fillStyle=INK; ctx.textAlign="center"; ctx.font="bold "+(4*scale)+"px Consolas";
+    ctx.fillText("ZOOM",X(50,scale,ox),Y(50,scale,oy));
+  }
+  if(level===3){
+    ctx.fillStyle=INK; ctx.textAlign="center"; ctx.font=(2.4*scale)+"px Consolas";
+    ctx.fillText("ZOOM",X(50,scale,ox),Y(22,scale,oy));
+    ctx.fillText("ZO.OM",X(25,scale,ox),Y(68,scale,oy));
+    ctx.fillText("Z.O.O.M",X(75,scale,ox),Y(68,scale,oy));
+  }
+  if(level===9){
+    for(var a=0;a<3;a++) for(var b=0;b<3;b++) dot(35+b*15,35+a*15,2,DARK,GREEN,1,scale,ox,oy);
+  }
+  if(level===81){
+    for(var a2=0;a2<9;a2++) for(var b2=0;b2<9;b2++) dot(25+b2*6,25+a2*6,0.7,GREEN,null,1,scale,ox,oy);
+  }
+  ctx.fillStyle=ORANGE; ctx.textAlign="center"; ctx.font="bold "+(3*scale)+"px Consolas";
+  ctx.fillText("ZOOMEND",X(50,scale,ox),Y(50,scale,oy));
+  // walker — nc runs the points
+  var path=[points[0],points[1],points[3],points[2],points[0]];
+  var idx=Math.floor(walk)%4, next=(idx+1)%4, frac=walk-Math.floor(walk);
+  var wx=path[idx].x+(path[next].x-path[idx].x)*frac;
+  var wy=path[idx].y+(path[next].y-path[idx].y)*frac;
+  var pulse=(Math.sin(time*0.004)+1)/2;
+  dot(wx,wy,2+pulse,ORANGE,null,1,scale,ox,oy);
+}
+function tick(t){
+  var dt=Math.min(0.05,(t-lastTime)/1000||0); lastTime=t;
+  if(zoomend) walk+=dt*0.8;
+  if(auto){
+    autoTimer+=dt;
+    if(autoTimer>2){ autoTimer=0; orderIndex=(orderIndex+1)%order.length; setLevel(order[orderIndex]); }
+  }
+  draw(t);
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll('[data-zoom]').forEach(function(b){
+  b.addEventListener('click',function(){ setLevel(Number(b.getAttribute('data-zoom'))); });
+});
+autoBtn.addEventListener('click',function(){ auto=!auto; autoBtn.classList.toggle('on',auto); });
+zoomendBtn.addEventListener('click',function(){ zoomend=!zoomend; zoomendBtn.classList.toggle('on',zoomend); });
+window.addEventListener('resize',resize);
+setLevel(1);
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
