@@ -24,6 +24,7 @@ npm install hängt → npm cache clean --force + nochmal.
 ULTRA / CHESS / BRAIN / TT / 81 / TIMELINE / LOGBOOK / SETTINGS / MODULE
 Sichere DOM-Erzeugung (kein innerHTML mit Variablen), Schema-v3-Validierung,
 Electron IPC Export/Import, Browser-Fallback (Blob) wenn nur als HTML geöffnet.
+
 LICENSE
 
 NC · iki1uc · Eye Brain Open Copyright (c) 2026 iki1uc — Alle Rechte vorbehalten.
